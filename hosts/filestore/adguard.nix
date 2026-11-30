@@ -74,7 +74,6 @@ in
         (lanRewrite "nginx.salh.xyz" "11.125.37.98")
         (lanRewrite "git.salh.xyz" "11.125.37.98")
         (lanRewrite "vaultwarden.salh.xyz" "11.125.37.98")
-        (lanRewrite "auth.salh.xyz" "11.125.37.98")
         (lanRewrite "filestore.salh.xyz" "11.125.37.98")
         (lanRewrite "homeassistant.salh.xyz" "11.125.37.98")
         (lanRewrite "oldboy.salh.xyz" "11.125.37.175")
