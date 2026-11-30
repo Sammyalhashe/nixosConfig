@@ -76,6 +76,7 @@ in
     ./adguard.nix
     ./mediarium.nix
     ./supernote-quicknotes-sync.nix
+    ./kanidm.nix
   ];
 
   sops.secrets.filestore_user_password = { };
@@ -241,20 +242,26 @@ in
           # Required for SSO
           DOMAIN = "https://vaultwarden.salh.xyz";
           SSO_ENABLED = "true";
-          SSO_AUTHORITY = "https://auth.salh.xyz/application/o/vaultwarden/";
-          SSO_CLIENT_ID = "UajP2X0awwcJmWUVs8eTtWofWir4Ks3GNFgzam4X";
-          SSO_SCOPES = "openid profile email offline_access vaultwarden";
+          SSO_AUTHORITY = "https://auth.salh.xyz/oauth2/openid/vaultwarden";
+          SSO_CLIENT_ID = "vaultwarden";
+          # Kanidm issues refresh tokens without offline_access, and rejects scopes outside the scope map.
+          SSO_SCOPES = "email profile";
           SSO_PKCE = "true";
-          SSO_ROLES_ENABLED = "true";
-          SSO_ROLES_DEFAULT_TO_USER = "true";
 
           # Optional: allow new users to sign up via SSO even if SIGNUPS_ALLOWED is false
           SSO_SIGNUPS_MATCH_EMAIL = "true";
         };
-        environmentFiles = [ config.sops.secrets.filestore_container_env.path ];
+        environmentFiles = [
+          config.sops.secrets.filestore_container_env.path
+          config.sops.templates."vaultwarden-sso-env".path
+        ];
       };
     };
   };
+
+  # Shared with kanidm's provisioned vaultwarden client (hosts/filestore/kanidm.nix).
+  sops.templates."vaultwarden-sso-env".content =
+    "SSO_CLIENT_SECRET=${config.sops.placeholder.vaultwarden_sso_client_secret}";
 
   # Backup Vaultwarden SQLite DB using sqlite3 .backup
   systemd.services.vaultwarden-backup = {
