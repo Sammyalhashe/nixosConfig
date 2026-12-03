@@ -31,5 +31,14 @@
     openscad
     cloudflare-warp
     status-im
+    (appimageTools.wrapType2 {
+      pname = "zkas-wallet";
+      version = "v1.0.51";
+      src = fetchurl {
+        url = "https://github.com/firecash/zkas-wallet/releases/download/v1.0.51/ZKas-Wallet-linux-x86_64.AppImage";
+        name = "ZKas-Wallet-linux-x86_64.AppImage";
+        hash = "sha256:ccbbefb3559d4c5d1c01dae32f8c80ed125226a4007f5cb27a2a1b56170f6286";
+      };
+    })
   ];
 }
