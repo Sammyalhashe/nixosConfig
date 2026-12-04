@@ -269,6 +269,26 @@
         "type": "github"
       }
     },
+    "engineer-drill": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796419094,
+        "narHash": "sha256-23xkfZOLeKVeNypSsXA9SRzm4xmDALtdWh1EGhoQipE=",
+        "owner": "Sammyalhashe",
+        "repo": "engineer-drill",
+        "rev": "46364b245c61caa2fc6299c09237b639d583037c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Sammyalhashe",
+        "repo": "engineer-drill",
+        "type": "github"
+      }
+    },
     "extra-container": {
       "inputs": {
         "flake-utils": [
@@ -2263,6 +2283,7 @@
         "comin": "comin",
         "deploy-rs": "deploy-rs",
         "devshell": "devshell",
+        "engineer-drill": "engineer-drill",
         "flake-utils": "flake-utils",
         "fromscratch": "fromscratch",
         "hermes-agent": "hermes-agent",

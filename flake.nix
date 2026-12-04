@@ -96,6 +96,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    engineer-drill = {
+      url = "github:Sammyalhashe/engineer-drill";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     hermes-agent.url = "github:NousResearch/hermes-agent/v2026.6.5";
 
     # The Bloomberg proxy blocks this host, so lock or update it from a home machine.

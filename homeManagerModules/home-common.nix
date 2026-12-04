@@ -9,6 +9,7 @@
     ./alacritty.nix
     ./claude-code.nix
     ./codex.nix
+    ./engineer-drill.nix
     ./coinbase-cli.nix
     ./direnv.nix
     ./fish.nix
