@@ -19,18 +19,18 @@ let
       ANTHROPIC_API_KEY = "";
       CLAUDE_CODE_ATTRIBUTION_HEADER = "0";
       # Betas on (was "1"): MCP tool search is gated behind them. Without tool
-      # search every MCP schema loads up front (~138k tokens here), overflowing
-      # qwen3.8's window so even "hi" fails. Tool search loads only tool names,
+      # search every MCP schema loads up front (~138k tokens here), over half of
+      # qwen4's window before the first message. Tool search loads only tool names,
       # fetching schemas on demand.
       CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS = "0";
       ENABLE_TOOL_SEARCH = "true";
       CLAUDE_CODE_ENABLE_TELEMETRY = "0";
       CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1";
       ENABLE_PROMPT_CACHING_1H = "1";
-      # qwen3.8's real window (models/qwen3-8-flash-next.nix); Claude Code assumes 200K.
-      CLAUDE_CODE_MAX_CONTEXT_TOKENS = "131072";
+      # qwen4's real window (models/qwen4-35b-a3b.nix); Claude Code assumes 200K.
+      CLAUDE_CODE_MAX_CONTEXT_TOKENS = "262144";
     };
-    model = "qwen3.8";
+    model = "qwen4";
     # Declared because activation rewrites settings.json, which would drop any
     # plugin enabled at runtime and bring the LSP install prompt back.
     enabledPlugins = {

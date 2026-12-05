@@ -222,7 +222,7 @@ in
         {
           # Free local model on mothership's LiteLLM, last-resort fallback.
           provider = "custom:mothership";
-          model = "qwen3.8";
+          model = "qwen4";
         }
         # Kept for reference (billed per call, disabled):
         # {
@@ -264,8 +264,8 @@ in
           base_url = "http://mothership.salh.xyz:4000/v1";
           api_key = "none";
           models = [
-            "qwen3.8"
-            "qwen3.8-fast"
+            "qwen4"
+            "qwen4-fast"
           ];
         }
       ];
@@ -274,15 +274,15 @@ in
       auxiliary = {
         compression = {
           provider = "custom:mothership";
-          model = "qwen3.8-fast";
+          model = "qwen4-fast";
         };
         web_extract = {
           provider = "custom:mothership";
-          model = "qwen3.8-fast";
+          model = "qwen4-fast";
         };
         title_generation = {
           provider = "custom:mothership";
-          model = "qwen3.8-fast";
+          model = "qwen4-fast";
         };
       };
 

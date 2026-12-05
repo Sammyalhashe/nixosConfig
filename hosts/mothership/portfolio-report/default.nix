@@ -134,7 +134,7 @@ let
     export OPENAI_HOST=http://127.0.0.1:4000
     export OPENAI_BASE_PATH=v1/chat/completions
     export OPENAI_API_KEY=none
-    export GOOSE_MODEL=qwen3.8
+    export GOOSE_MODEL=qwen4
     export GOOSE_MODE=auto
     export GOOSE_DISABLE_KEYRING=1
     export GOOSE_OAUTH_CALLBACK_PORT=8765

@@ -23,13 +23,13 @@ let
         api_key = "none";
         models = [
           {
-            name = "Qwen3.8";
-            id = "qwen3.8";
+            name = "Qwen4";
+            id = "qwen4";
             cost_per_1m_in = 0.0;
             cost_per_1m_out = 0.0;
             cost_per_1m_in_cached = 0.0;
             cost_per_1m_out_cached = 0.0;
-            context_window = 128000;
+            context_window = 262144;
             default_max_tokens = 8192;
             can_reason = false;
             supports_attachments = false;

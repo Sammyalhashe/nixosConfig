@@ -91,11 +91,11 @@ in
           # Must match the LiteLLM aliases mothership serves
           # (services.llm-services.models.*.aliases).
           models = {
-            "qwen3.8" = {
-              name = "Qwen 3.8";
+            "qwen4" = {
+              name = "Qwen 4";
             };
-            "qwen3.8-fast" = {
-              name = "Qwen 3.8 (no thinking)";
+            "qwen4-fast" = {
+              name = "Qwen 4 (no thinking)";
             };
           };
         };
@@ -128,7 +128,7 @@ in
           };
         };
       };
-      model = "mothership/qwen3.8";
+      model = "mothership/qwen4";
     };
   };
 
@@ -141,13 +141,13 @@ in
           "model": "groq/llama-4-scout-17b-16e-instruct"
         },
         "visual-engineering": {
-          "model": "mothership/qwen3.8"
+          "model": "mothership/qwen4"
         },
         "deep": {
-          "model": "mothership/qwen3.8"
+          "model": "mothership/qwen4"
         },
         "ultrabrain": {
-          "model": "mothership/qwen3.8"
+          "model": "mothership/qwen4"
         },
         "general": {
           "model": "groq/llama-3.3-70b-versatile"
@@ -158,19 +158,19 @@ in
       },
       "agents": {
         "Sisyphus": {
-          "model": "mothership/qwen3.8"
+          "model": "mothership/qwen4"
         },
         "Sisyphus-Junior": {
-          "model": "mothership/qwen3.8"
+          "model": "mothership/qwen4"
         },
         "Prometheus (Planner)": {
-          "model": "mothership/qwen3.8"
+          "model": "mothership/qwen4"
         },
         "Prometheus": {
-          "model": "mothership/qwen3.8"
+          "model": "mothership/qwen4"
         },
         "oracle": {
-          "model": "mothership/qwen3.8"
+          "model": "mothership/qwen4"
         },
         "explore": {
           "model": "groq/llama-4-scout-17b-16e-instruct"
@@ -179,7 +179,7 @@ in
           "model": "groq/llama-3.3-70b-versatile"
         },
         "code-reviewer": {
-          "model": "mothership/qwen3.8"
+          "model": "mothership/qwen4"
         },
         "MiMo": {
           "model": "zen/mimo-v2-omni-free"

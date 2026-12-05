@@ -249,8 +249,8 @@ let
           default = { };
           example = lib.literalExpression ''
             {
-              "qwen3.8" = { };
-              "qwen3.8-fast".extra_body.chat_template_kwargs.enable_thinking = false;
+              "qwen4" = { };
+              "qwen4-fast".extra_body.chat_template_kwargs.enable_thinking = false;
             }
           '';
           description = ''

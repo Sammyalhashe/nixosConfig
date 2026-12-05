@@ -106,9 +106,9 @@
     "type": "github",
     "owner": "hercules-ci",
     "repo": "flake-parts",
-    "rev": "024633cd702b10285db5cb19b40ad48d2399ba60",
-    "narHash": "sha256-zTwuwezD0w3hpga6a6P8emidzAZFyWqlNeRBlpWOOl8=",
-    "lastModified": 1790898470,
+    "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+    "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+    "lastModified": 1796169493,
     "public": true
   },
   "flake-utils": {
@@ -218,9 +218,9 @@
     "type": "github",
     "owner": "ggml-org",
     "repo": "llama.cpp",
-    "rev": "78651c410dd8d97e3e22e533e0e7117889e3863a",
-    "narHash": "sha256-6GcYurRlfdOE9uqKfOGgU390Eb0MH+LmPFKyIFFIhf8=",
-    "lastModified": 1791350903,
+    "rev": "9b2d8001a3c9a1451e5de7cc480833801b8f4b82",
+    "narHash": "sha256-eN9/1DRacc8H0Tgoupaic6xgdX5IhtilIvcAKQwyAfQ=",
+    "lastModified": 1796665717,
     "public": true
   },
   "llm-agents": {
@@ -308,9 +308,9 @@
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "151fa4e8ddfdd8dd25d945ad94ed54a13de9f6e4",
-    "narHash": "sha256-Miqqk/ammqnTUxaoCyvtwoPeLbI1ksFyLxi/CazZpWY=",
-    "lastModified": 1791260994,
+    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+    "lastModified": 1796087880,
     "public": true
   },
   "nixvim": {

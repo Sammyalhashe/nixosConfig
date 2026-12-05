@@ -13,11 +13,11 @@ let
   modelsJsonPath = "${config.home.homeDirectory}/.codex/models.json";
 
   # Codex's fallback values, except the window and modalities, which match
-  # modules/ai/llm-services/models/qwen3-8-flash-next.nix. Replaces the built-in catalog.
+  # modules/ai/llm-services/models/qwen4-35b-a3b.nix. Replaces the built-in catalog.
   qwenModelInfo = {
-    slug = "qwen3.8";
-    display_name = "Qwen3.8-Flash-Next";
-    description = "Local Qwen3.8-Flash-Next served via Mothership LiteLLM.";
+    slug = "qwen4";
+    display_name = "Qwen4-35B-A3B";
+    description = "Local Qwen4-35B-A3B served via Mothership LiteLLM.";
     supported_reasoning_levels = [ ];
     shell_type = "unified_exec";
     visibility = "list";
@@ -32,8 +32,8 @@ let
       mode = "bytes";
       limit = 10000;
     };
-    context_window = 131072;
-    max_context_window = 131072;
+    context_window = 262144;
+    max_context_window = 262144;
     experimental_supported_tools = [ ];
     input_modalities = [ "text" ];
     # Codex rejects a catalog entry without instructions; this is its own fallback
@@ -47,7 +47,7 @@ let
 
   # Codex 0.159.3 removed `wire_api = "chat"`; LiteLLM also serves /v1/responses.
   codexSettings = {
-    model = "qwen3.8";
+    model = "qwen4";
     model_provider = "mothership";
     model_providers.mothership = {
       name = "Mothership (LiteLLM)";

@@ -70,7 +70,7 @@ let
       export OPENAI_HOST=http://127.0.0.1:4000
       export OPENAI_BASE_PATH=v1/chat/completions
       export OPENAI_API_KEY=none
-      export GOOSE_MODEL=qwen3.8
+      export GOOSE_MODEL=qwen4
       # Every swap waits for your yes.
       export GOOSE_MODE=approve
       exec goose run --recipe ${recipe} --interactive "$@"

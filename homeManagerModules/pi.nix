@@ -25,16 +25,16 @@ let
       };
       models = [
         {
-          id = "qwen3.8";
-          name = "Qwen3.8 (mothership)";
+          id = "qwen4";
+          name = "Qwen4 (mothership)";
           reasoning = true;
-          contextWindow = 131072;
+          contextWindow = 262144;
         }
         {
-          id = "qwen3.8-fast";
-          name = "Qwen3.8, no thinking (mothership)";
+          id = "qwen4-fast";
+          name = "Qwen4, no thinking (mothership)";
           reasoning = false;
-          contextWindow = 131072;
+          contextWindow = 262144;
         }
       ];
     };
@@ -42,7 +42,7 @@ let
 
   piSettings = {
     defaultProvider = "mothership";
-    defaultModel = "qwen3.8";
+    defaultModel = "qwen4";
   };
 
   # pi rewrites settings.json at runtime (/settings, /model), so merge our keys
