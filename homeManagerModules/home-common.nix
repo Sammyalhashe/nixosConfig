@@ -18,6 +18,7 @@
     ./pi.nix
     ./rbw.nix
     ./starship.nix
+    ./tack.nix
     ./tmux.nix
     ./wezterm.nix
     ./wsl.nix

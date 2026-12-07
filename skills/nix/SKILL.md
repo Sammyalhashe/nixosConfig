@@ -30,7 +30,7 @@ Use the built-in helper scripts when possible:
 
 ### 4. Repository Maintenance
 - **Formatting**: `nix fmt` or `nix develop --command fmt`
-- **Update Flake**: `nix flake update`
+- **Update Pins**: `tack update [pin|group]` (inputs are tack pins in `.tack/pins.toml`)
 - **Check Integrity**: `nix flake check`
 
 ## Common Paths

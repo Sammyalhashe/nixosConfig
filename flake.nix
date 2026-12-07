@@ -1,228 +1,35 @@
 {
   description = "Sammy Al Hashemi's multi-host NixOS configuration flake";
 
-  # --- INPUTS: External dependencies and specialized toolsets ---
-  inputs = {
-    # Main NixOS unstable branch for the latest software and ROCm 7.x support
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-
-    # User-level environment management
-    home-manager.url = "github:nix-community/home-manager";
-    home-manager.inputs.nixpkgs.follows = "nixpkgs";
-
-    hyprlock.url = "github:hyprwm/hyprlock";
-
-    # Custom Window Managers and UI frameworks
-    mangowc = {
-      url = "github:DreamMaoMao/mangowc";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    fromscratch = {
-      url = "github:Sammyalhashe/fromscratch";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    nixvim.url = "github:Sammyalhashe/nixvim";
-
-    # WSL2 Integration for Windows
-    nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
-
-    # Theming and secrets management
-    stylix = {
-      url = "github:nix-community/stylix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    bloomberg-theme = {
-      url = "github:Sammyalhashe/bloomberg-theme";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-      inputs.stylix.follows = "stylix";
-    };
-    plasma-manager = {
-      url = "github:pjones/plasma-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-    };
-    sops-nix = {
-      url = "github:Mic92/sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Hardware-specific optimizations (RPi4, Laptops, etc.)
-    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
-
-    # Flatpak and XR Driver support
-    nix-flatpak.url = "github:gmodena/nix-flatpak";
-
-    # Utilities
-    flake-utils.url = "github:numtide/flake-utils";
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    # Devshell with a generated command menu (`menu`)
-    devshell = {
-      url = "github:numtide/devshell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    nur.url = "github:nix-community/NUR";
-
-    # Remote NixOS deployment (build locally, push + activate with rollback)
-    deploy-rs = {
-      url = "github:serokell/deploy-rs";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.utils.follows = "flake-utils";
-    };
-
-    comin = {
-      url = "github:nlewo/comin";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # llm
-    llama-cpp.url = "github:ggml-org/llama.cpp";
-
-    # mcp
-    mcp-hub.url = "github:ravitemer/mcp-hub";
-
-    # AI skills and agents
-    ai-skills = {
-      url = "github:Sammyalhashe/skills";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Todo CLI with SQLite/MariaDB backend
-    todo = {
-      url = "github:Sammyalhashe/simple-zig-todo-sqlite";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    engineer-drill = {
-      url = "github:Sammyalhashe/engineer-drill";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    hermes-agent.url = "github:NousResearch/hermes-agent/v2026.6.5";
-
-    # The Bloomberg proxy blocks this host, so lock or update it from a home machine.
-    rex = {
-      url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Shared home-manager modules; also owns the vicinae and vicinae-extensions inputs
-    home-modules = {
-      url = "github:Sammyalhashe/home-modules";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-      inputs.vicinae-quick-notes.follows = "vicinae-quick-notes";
-    };
-    vicinae-quick-notes = {
-      url = "github:Sammyalhashe/vicinae-quick-notes";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.vicinae.follows = "home-modules/vicinae";
-    };
-    keybr-tui.url = "github:y0sif/keybr-tui";
-    ttt = {
-      url = "github:eugenioenko/ttt";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-utils.follows = "flake-utils";
-    };
-    terminal-browser = {
-      url = "github:Sammyalhashe/terminal-browser-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    mesh-llm = {
-      url = "github:Sammyalhashe/mesh-llm-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Ryoku desktop (Hyprland + Quickshell). Consumed only when
-    # host.useRyokuDesktop is set — see modules/desktop/ryoku.nix.
-    #
-    # Deliberately NOT following nixpkgs: upstream hardcodes
-    # `system = "x86_64-linux"` and builds ~30 packages against its own pin, so
-    # forcing our nixpkgs on it risks breaking a build we cannot easily test.
-    ryoku.url = "github:Ryoku-dev/Ryoku-on-NixOS";
-
-    lig = {
-      url = "github:KevenGoncalves/lig";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Self-hosted TRMNL server (terminus) as a podman OCI module
-    terminus = {
-      url = "github:Sammyalhashe/terminus-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Avalanche liquidity rebalancing bot (oldboy). Private repo, so ssh rather
-    # than github:. Bump with `nix flake update phar-liquidity-bot`.
-    phar-liquidity-bot = {
-      url = "git+ssh://git@github.com/Sammyalhashe/phar-liquidity-bot";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Coinbase/Base trading bot (oldboy); provides the services.trading-bot HM
-    # module. Bump with `nix flake update trading-bot-flake` to ship a bot change.
-    trading-bot-flake = {
-      url = "github:Sammyalhashe/trading-bot-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.sops-nix.follows = "sops-nix";
-    };
-
-    # Multi-chain wallet distribution TUI (`wallet-watcher`).
-    wallet-watcher = {
-      url = "github:Sammyalhashe/wallet-watcher";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-utils.follows = "flake-utils";
-    };
-
-    llm-agents.url = "github:numtide/llm-agents.nix";
-
-    # Unified git/jj starship prompt module (homeManagerModules/starship.nix)
-    jj-starship = {
-      url = "github:dmmulroy/jj-starship";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-utils.follows = "flake-utils";
-    };
-
-    kaspa-ng = {
-      url = "github:aspectron/kaspa-ng";
-      flake = false;
-    };
-
-    nix-bitcoin = {
-      url = "github:fort-nix/nix-bitcoin/release";
-    };
-  };
-
+  # Inputs are tack pins (.tack/pins.toml); update with `tack update [pin|group]`.
   outputs =
-    {
-      self,
-      nixpkgs,
-      home-manager,
-      hyprlock,
-      mangowc,
-      fromscratch,
-      nixos-wsl,
-      stylix,
-      treefmt-nix,
-      nur,
-      sops-nix,
-      nixos-hardware,
-      flake-utils,
-      llama-cpp,
-      mcp-hub,
-      ai-skills,
-      todo,
-      hermes-agent,
-      llm-agents,
-      jj-starship,
-      kaspa-ng,
-      nix-bitcoin,
-      ...
-    }@inputs:
+    { self, ... }:
     let
+      inputs = import ./.tack // { inherit self; };
+      inherit (inputs)
+        nixpkgs
+        home-manager
+        hyprlock
+        mangowc
+        fromscratch
+        nixos-wsl
+        stylix
+        treefmt-nix
+        nur
+        sops-nix
+        nixos-hardware
+        flake-utils
+        llama-cpp
+        mcp-hub
+        ai-skills
+        todo
+        hermes-agent
+        llm-agents
+        jj-starship
+        kaspa-ng
+        nix-bitcoin
+        ;
+
       # Define overlays that should be available on all systems
       overlays = [
         nur.overlays.default
@@ -263,7 +70,7 @@
         };
       };
 
-      # Extra binary caches (vicinae launcher, numtide's llm-agents). NixOS hosts
+      # Extra binary caches (vicinae launcher, numtide's llm-agents, tack). NixOS hosts
       # only: on ryoku these would land in the user's nix.conf, which the Arch
       # nix-daemon ignores for untrusted users -- set them in /etc/nix/nix.conf
       # there instead.
@@ -271,10 +78,12 @@
         nix.settings.extra-substituters = [
           "https://vicinae.cachix.org"
           "https://cache.numtide.com"
+          "https://cache.manic.systems"
         ];
         nix.settings.extra-trusted-public-keys = [
           "vicinae.cachix.org-1:1kDrfienkGHPYbkpNj1mWTr7Fm1+zcenzgTizIcI3oc="
           "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+          "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
         ];
       };
 
