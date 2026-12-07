@@ -46,10 +46,13 @@ def unstable-rev [] {
   | get 0
 }
 
-def push-host [flake: string, host: string] {
+def push-host [flake: string, host: string, gcroot_dir: string] {
   print $"Building ($host) system configuration..."
+  # Rooting each host's last build keeps slow ones (filestore's kernel) out of
+  # the daily GC, which would otherwise force a rebuild after Cachix evicts them.
+  let link_args = if ($gcroot_dir | is-empty) { [--no-link] } else { [--out-link ($gcroot_dir | path join $host)] }
   let build_result = (
-    nix build $"($flake)#nixosConfigurations.($host).config.system.build.toplevel" --no-link --print-out-paths
+    nix build $"($flake)#nixosConfigurations.($host).config.system.build.toplevel" ...$link_args --print-out-paths
     | complete
   )
   let out_path = (complete-or-error $"building ($host)" $build_result | lines | get 0)
@@ -84,9 +87,9 @@ def advance-deployed [state_dir: string, rev: string] {
 # try/catch is a closure boundary in nushell, which forbids capturing the
 # outer `mut results` from main -- so failures are reported as a plain
 # record here instead of by mutating shared state inside the catch arm.
-def try-push [flake: string, host: string] {
+def try-push [flake: string, host: string, gcroot_dir: string] {
   try {
-    let out_path = (push-host $flake $host)
+    let out_path = (push-host $flake $host $gcroot_dir)
     { host: $host, status: "ok", path: $out_path }
   } catch { |err|
     print -e $"($host) failed: ($err.msg)"
@@ -124,14 +127,16 @@ def main [host?: string, --remote, --retry] {
   let flake_hosts = (get-flake-hosts $flake)
   let hosts = if ($host | is-empty) { $flake_hosts } else { [$host] }
 
+  let gcroot_dir = if $remote { $state_dir | path join "gcroots" } else { "" }
   if $remote {
     $rev | save -f ($state_dir | path join "last-attempt")
+    mkdir $gcroot_dir
   }
 
   mut results = []
   for h in $hosts {
     print $"=== ($h) ==="
-    let r = (try-push $flake $h)
+    let r = (try-push $flake $h $gcroot_dir)
     $results = ($results | append $r)
   }
 

@@ -38,7 +38,7 @@ in
     builders-use-substitutes = true;
   };
 
-  # Build aarch64 (filestore) natively on the Pi; binfmt emulation is the fallback.
+  # Build aarch64 (filestore) natively on the Pi.
   nix.distributedBuilds = true;
   nix.buildMachines = [
     {
@@ -53,6 +53,9 @@ in
       supportedFeatures = [ "big-parallel" ];
     }
   ];
+  # Without aarch64 here, Nix waits for filestore's slot instead of falling back to
+  # hours of qemu; boot.binfmt below still registers the emulator for running binaries.
+  nix.settings.extra-platforms = lib.mkForce [ "i686-linux" ];
 
   # The pipeline builds every host here, and those outputs are already on
   # Cachix, so collect daily rather than weekly (still keeping 7 days of rollback).
