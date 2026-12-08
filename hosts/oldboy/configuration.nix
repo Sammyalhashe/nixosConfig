@@ -127,6 +127,12 @@ in
     Match Address 127.0.0.1,::1
       PermitRootLogin no
   '';
+  # comin evaluates as root and must fetch the private phar-liquidity-bot pin; the
+  # host key is a read-only deploy key on that repo (tack pins can't reuse the store copy).
+  programs.ssh.extraConfig = ''
+    Match host github.com localuser root
+      IdentityFile /etc/ssh/ssh_host_ed25519_key
+  '';
 
   virtualisation = {
     podman = {
