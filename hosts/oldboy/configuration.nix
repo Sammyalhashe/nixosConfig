@@ -18,6 +18,7 @@ in
     ./todo-http.nix
     ./engineer-drill.nix
     ./ntfy.nix
+    ./task-hub.nix
     inputs.terminus.nixosModules.terminus
   ];
 
