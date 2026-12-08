@@ -5,7 +5,7 @@
 let
   # Fetch first, then paste the resulting snapshot directory hash:
   # hf download unsloth/Qwen4-35B-A3B-GGUF --include "UD-Q8_K_XL/*"
-  snapshot = "${config.services.llm-services.modelCacheDir}/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/85a51187d937d87d799be9a10fa30732ee31432c";
+  snapshot = "${config.services.llm-services.modelCacheDir}/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c";
 in
 {
   # 35B MoE (256 experts, 8 routed + 1 shared = 3B active) + 20B engram + 2B MTP.
