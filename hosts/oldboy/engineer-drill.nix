@@ -4,7 +4,7 @@ let
 in
 {
   # Shared study server; other hosts' TUIs connect to it (homeManagerModules/engineer-drill.nix).
-  # Unauthenticated like litellm on mothership: reachable only from the LAN and the tunnel.
+  # Unauthenticated on the LAN; drill.salh.xyz (tunnel) requires a Cloudflare Access service token.
   networking.firewall.allowedTCPPorts = [ port ];
 
   home-manager.users.${config.host.username} = {
