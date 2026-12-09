@@ -27,6 +27,11 @@ in
           venice = "deepseek-v4-pro";
         };
       };
+      # Fallback reader for the Supernote pad when the on-device recognizer fails.
+      settings.transcribe = {
+        url = "http://11.125.37.101:4000/v1/chat/completions";
+        model = "claude-haiku-5-5";
+      };
     };
   };
 }
