@@ -18,6 +18,14 @@ in
     programs.engineer-drill = {
       enable = true;
       server.url = "http://127.0.0.1:${toString port}";
+      # Models clients can pick, all routed through mothership's LiteLLM. The server reads this config too.
+      settings.agent = {
+        default_model = "local";
+        models = {
+          local = "qwen4";
+          venice = "deepseek-v4-pro";
+        };
+      };
     };
   };
 }
