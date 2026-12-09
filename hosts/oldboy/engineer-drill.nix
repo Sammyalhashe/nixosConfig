@@ -22,7 +22,8 @@ in
       settings.agent = {
         default_model = "local";
         models = {
-          local = "qwen4";
+          # High-effort thinking spent 2.5-5k tokens (70-140s) per question.
+          local = "qwen4-low";
           venice = "deepseek-v4-pro";
         };
       };
