@@ -150,6 +150,7 @@ in
   programs.mangowc.enable = true;
 
   stylix.targets.firefox.profileNames = [ "default" ];
+  stylix.targets.librewolf.profileNames = [ "default" ];
 
   programs.zeal = {
     enable = true;
