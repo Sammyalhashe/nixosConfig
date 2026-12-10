@@ -68,7 +68,9 @@ in
     protocol = "ssh-ng";
     write = true;
     trusted = true;
-    keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKCHYVjBsFyiUWB4gzvq9W5Ns2Cpr/Pz8W598RJ+5HWg mothership-host" ];
+    keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKCHYVjBsFyiUWB4gzvq9W5Ns2Cpr/Pz8W598RJ+5HWg mothership-host"
+    ];
   };
 
   imports = [

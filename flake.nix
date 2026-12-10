@@ -5,7 +5,9 @@
   outputs =
     { self, ... }:
     let
-      inputs = import ./.tack // { inherit self; };
+      inputs = import ./.tack // {
+        inherit self;
+      };
       inherit (inputs)
         nixpkgs
         home-manager

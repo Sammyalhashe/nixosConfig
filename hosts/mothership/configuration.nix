@@ -171,24 +171,25 @@ in
       };
     }
   ]
-  ++ map
-    (id: {
-      model_name = id;
-      litellm_params = {
-        model = "openai/${id}";
-        api_base = "https://api.venice.ai/api/v1";
-        api_key = "os.environ/VENICE_API_KEY";
-        # Venice prepends its own ~1.6k-token system prompt by default.
-        extra_body.venice_parameters.include_venice_system_prompt = false;
-      };
-    })
-    [
-      "deepseek-v4-pro"
-      "qwen3-coder-480b-a35b-instruct-turbo"
-      "kimi-k3-1-pro"
-      "claude-haiku-5-5"
-      "venice-uncensored-1-2"
-    ];
+  ++
+    map
+      (id: {
+        model_name = id;
+        litellm_params = {
+          model = "openai/${id}";
+          api_base = "https://api.venice.ai/api/v1";
+          api_key = "os.environ/VENICE_API_KEY";
+          # Venice prepends its own ~1.6k-token system prompt by default.
+          extra_body.venice_parameters.include_venice_system_prompt = false;
+        };
+      })
+      [
+        "deepseek-v4-pro"
+        "qwen3-coder-480b-a35b-instruct-turbo"
+        "kimi-k3-1-pro"
+        "claude-haiku-5-5"
+        "venice-uncensored-1-2"
+      ];
 
   powerManagement.cpuFreqGovernor = "performance";
 

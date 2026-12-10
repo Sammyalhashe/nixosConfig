@@ -51,7 +51,6 @@ in
     services.displayManager.defaultSession = "niri";
   };
 
-
   # Client of the public mesh: peers' models on localhost:9337, nothing served here.
   services.mesh-llm = {
     enable = true;
