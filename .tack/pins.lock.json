@@ -97,9 +97,9 @@
     "type": "github",
     "owner": "Sammyalhashe",
     "repo": "engineer-drill",
-    "rev": "5ecd464c54d55251d2f6f686607dee0d937be1ab",
-    "narHash": "sha256-Y/3TkGSaMrca+oMv4zAKrmWLlavrLk6XGthfrosHPj0=",
-    "lastModified": 1796855651,
+    "rev": "e0523b831038850bc04d86e2cd7c2d7f1f61fd01",
+    "narHash": "sha256-f0TsRmaoh8VcCTRNIO8oSR/hB57A8bpD1FgjPtu8Rak=",
+    "lastModified": 1796921617,
     "public": true
   },
   "flake-parts": {
