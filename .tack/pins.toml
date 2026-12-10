@@ -315,3 +315,9 @@ url = "github:Sammyalhashe/wallet-watcher"
 [inputs.wallet-watcher.follows]
 flake-utils = "flake-utils"
 nixpkgs = "nixpkgs"
+
+[inputs.rom]
+url = "github:manic-systems/rom"
+
+[inputs.rom.follows]
+nixpkgs = "nixpkgs"

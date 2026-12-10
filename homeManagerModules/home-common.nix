@@ -17,6 +17,7 @@
     ./nushell.nix
     ./pi.nix
     ./rbw.nix
+    ./rom.nix
     ./starship.nix
     ./tack.nix
     ./tmux.nix
