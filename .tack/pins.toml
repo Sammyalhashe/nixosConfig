@@ -321,3 +321,9 @@ url = "github:manic-systems/rom"
 
 [inputs.rom.follows]
 nixpkgs = "nixpkgs"
+
+[inputs.roleradar]
+url = "github:Sammyalhashe/roleradar"
+
+[inputs.roleradar.follows]
+nixpkgs = "nixpkgs"

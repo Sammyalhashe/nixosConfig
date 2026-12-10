@@ -17,6 +17,7 @@ in
     ./supernote-backup.nix
     ./todo-http.nix
     ./engineer-drill.nix
+    ./roleradar.nix
     ./ntfy.nix
     ./task-hub.nix
     inputs.terminus.nixosModules.terminus
