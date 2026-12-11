@@ -29,6 +29,7 @@ in
   };
 
   sops.secrets.vaultwarden_sso_client_secret.owner = "kanidm";
+  sops.secrets.roleradar_sso_client_secret.owner = "kanidm";
 
   services.kanidm = {
     package = pkgs.kanidmWithSecretProvisioning_1_12;
@@ -66,6 +67,19 @@ in
         basicSecretFile = config.sops.secrets.vaultwarden_sso_client_secret.path;
         preferShortUsername = true;
         scopeMaps.vaultwarden_users = [
+          "openid"
+          "email"
+          "profile"
+        ];
+      };
+      groups.roleradar_users.members = [ "salhashemi2" ];
+      systems.oauth2.roleradar = {
+        displayName = "RoleRadar";
+        originUrl = "https://salh.cloudflareaccess.com/cdn-cgi/access/callback";
+        originLanding = "https://roleradar.salh.xyz";
+        basicSecretFile = config.sops.secrets.roleradar_sso_client_secret.path;
+        preferShortUsername = true;
+        scopeMaps.roleradar_users = [
           "openid"
           "email"
           "profile"
