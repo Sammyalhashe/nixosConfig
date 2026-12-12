@@ -25,7 +25,11 @@ in
       (lib.mkIf mining {
         # mini suits a single CPU's hashrate: shares land often enough to get paid.
         sops.secrets.XMR_ADDRESS = { };
-        sops.templates."p2pool-env".content = "WALLET_ADDRESS=${config.sops.placeholder.XMR_ADDRESS}";
+        sops.templates."p2pool-env" = {
+          content = "WALLET_ADDRESS=${config.sops.placeholder.XMR_ADDRESS}";
+          # P2Pool reads the address only at startup.
+          restartUnits = [ "p2pool.service" ];
+        };
 
         services.p2pool = {
           enable = true;
