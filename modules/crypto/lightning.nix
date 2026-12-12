@@ -107,6 +107,8 @@ in
 
       # Announces an onion address so peers can connect and route through the node.
       nix-bitcoin.onionServices.lnd.public = true;
+      # The SOCKS proxy (127.0.0.1:9050) lnd dials peers through.
+      services.tor.client.enable = true;
 
       # Ride The Lightning: the LND web UI supported by nix-bitcoin.
       # rtl.salh.xyz's tunnel runs on oldboy, so only oldboy may reach the port.
