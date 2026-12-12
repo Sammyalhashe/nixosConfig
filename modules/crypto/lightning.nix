@@ -98,15 +98,27 @@ in
         # Off the default 8080, which is a common port for web UIs. This is the
         # local REST API only -- RTL derives its endpoint from this option.
         restPort = 8085;
+        # Peer traffic goes over Tor, so the home IP is never revealed to peers.
+        tor.proxy = true;
+        extraConfig = ''
+          alias=mothership
+        '';
       };
 
-      # Ride The Lightning: the LND web UI supported by nix-bitcoin. Binds to
-      # 127.0.0.1:3010, so reach it over an SSH tunnel -- mothership is headless.
+      # Announces an onion address so peers can connect and route through the node.
+      nix-bitcoin.onionServices.lnd.public = true;
+
+      # Ride The Lightning: the LND web UI supported by nix-bitcoin.
+      # rtl.salh.xyz's tunnel runs on oldboy, so only oldboy may reach the port.
       services.rtl = {
         enable = true;
+        address = "0.0.0.0";
         port = 3010;
         nodes.lnd.enable = true;
       };
+      networking.firewall.extraCommands = ''
+        iptables -A nixos-fw -p tcp -s 11.125.37.175 --dport ${toString config.services.rtl.port} -j nixos-fw-accept
+      '';
     }
 
     # LAN exposure, kept here rather than in the host config so the firewall

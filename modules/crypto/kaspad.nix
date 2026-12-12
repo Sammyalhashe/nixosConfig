@@ -66,7 +66,7 @@ in
         #   17110  wRPC borsh     -- what kaspa-ng's "Remote" mode speaks
         #   18110  wRPC JSON
         # None of these collide with bitcoind (8332/8333, 28332/28333), LND
-        # (8085/9735/10009), RTL (3000), LiteLLM (4000) or the llama-server
+        # (8085/9735/10009), RTL (3010), LiteLLM (4000) or the llama-server
         # instances (8011/8014).
         systemd.services.kaspad = {
           description = "Kaspa full node (kaspad)";
