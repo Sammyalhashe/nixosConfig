@@ -41,5 +41,13 @@
       # your specific GPU.
       package = config.boot.kernelPackages.nvidiaPackages.latest;
     };
+
+    # Point VA-API at NVDEC, so browsers decode video on the GPU instead of the CPU.
+    environment.sessionVariables = {
+      LIBVA_DRIVER_NAME = "nvidia";
+      NVD_BACKEND = "direct";
+      # Firefox's decoder sandbox blocks the direct backend's device access.
+      MOZ_DISABLE_RDD_SANDBOX = "1";
+    };
   };
 }

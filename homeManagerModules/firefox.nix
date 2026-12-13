@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  osConfig ? { },
   ...
 }:
 let
@@ -68,7 +69,15 @@ let
         icon = "briefcase";
       };
     };
-    settings."privacy.userContext.enabled" = true;
+    settings = {
+      "privacy.userContext.enabled" = true;
+    }
+    # Firefox blocklists NVIDIA for hardware decoding; force it through VA-API.
+    // pkgs.lib.optionalAttrs (osConfig.host.enableNvidia or false) {
+      "media.hardware-video-decoding.force-enabled" = true;
+      "media.ffmpeg.vaapi.enabled" = true;
+      "widget.dmabuf.force-enabled" = true;
+    };
     extensions.packages = with pkgs.nur.repos.rycee.firefox-addons; [
       ublock-origin
       bitwarden

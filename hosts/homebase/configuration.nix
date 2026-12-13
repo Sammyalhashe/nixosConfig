@@ -133,7 +133,6 @@ in
 
   environment.systemPackages = with pkgs; [
     git
-    nvidia-vaapi-driver
     # (appimageTools.wrapType2 {
     #   pname = "onekey-wallet";
     #   version = "4.20.0"; # Replace with latest version tag
