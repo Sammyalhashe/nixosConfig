@@ -23,6 +23,7 @@ in
     ./entertainment.nix
     ./zeal.nix
     ./firefox.nix
+    ./kwallet.nix
   ];
 
   home.username = "${user}";
