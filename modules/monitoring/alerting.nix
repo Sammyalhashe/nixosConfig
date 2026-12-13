@@ -80,7 +80,7 @@ lib.mkIf config.host.enableMonitoring {
                     };
                     model = {
                       refId = "A";
-                      expr = ''100 - (avg(rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)'';
+                      expr = ''100 - (avg by (instance, host) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)'';
                       instant = true;
                       range = false;
                       intervalMs = 1000;
