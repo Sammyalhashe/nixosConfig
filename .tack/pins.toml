@@ -59,12 +59,14 @@
 
 [inputs.ai-skills]
 url = "github:Sammyalhashe/skills"
+group = "ai"
 
 [inputs.ai-skills.follows]
 nixpkgs = "nixpkgs"
 
 [inputs.bloomberg-theme]
 url = "github:Sammyalhashe/bloomberg-theme"
+group = "desktop"
 
 [inputs.bloomberg-theme.follows]
 home-manager = "home-manager"
@@ -73,12 +75,14 @@ stylix = "stylix"
 
 [inputs.comin]
 url = "github:nlewo/comin"
+group = "tooling"
 
 [inputs.comin.follows]
 nixpkgs = "nixpkgs"
 
 [inputs.deploy-rs]
 url = "github:serokell/deploy-rs"
+group = "tooling"
 
 [inputs.deploy-rs.follows]
 nixpkgs = "nixpkgs"
@@ -86,21 +90,25 @@ utils = "flake-utils"
 
 [inputs.devshell]
 url = "github:numtide/devshell"
+group = "tooling"
 
 [inputs.devshell.follows]
 nixpkgs = "nixpkgs"
 
 [inputs.engineer-drill]
 url = "github:Sammyalhashe/engineer-drill"
+group = "homelab"
 
 [inputs.engineer-drill.follows]
 nixpkgs = "nixpkgs"
 
 [inputs.flake-utils]
 url = "github:numtide/flake-utils"
+group = "base"
 
 [inputs.fromscratch]
 url = "github:Sammyalhashe/fromscratch"
+group = "cli"
 
 [inputs.fromscratch.follows]
 nixpkgs = "nixpkgs"
@@ -112,12 +120,14 @@ group = "ai"
 
 [inputs.home-manager]
 url = "github:nix-community/home-manager"
+group = "base"
 
 [inputs.home-manager.follows]
 nixpkgs = "nixpkgs"
 
 [inputs.home-modules]
 url = "github:Sammyalhashe/home-modules"
+group = "desktop"
 
 [inputs.home-modules.follows]
 home-manager = "home-manager"
@@ -126,9 +136,11 @@ vicinae-quick-notes = "vicinae-quick-notes"
 
 [inputs.hyprlock]
 url = "github:hyprwm/hyprlock"
+group = "desktop"
 
 [inputs.jj-starship]
 url = "github:dmmulroy/jj-starship"
+group = "cli"
 
 [inputs.jj-starship.follows]
 flake-utils = "flake-utils"
@@ -136,10 +148,12 @@ nixpkgs = "nixpkgs"
 
 [inputs.kaspa-ng]
 url = "github:aspectron/kaspa-ng"
+group = "finance"
 type = "fetch"
 
 [inputs.keybr-tui]
 url = "github:y0sif/keybr-tui"
+group = "cli"
 
 [inputs.keybr-tui.follows]
 flake-utils = "flake-utils"
@@ -149,15 +163,18 @@ rust-overlay = "rust-overlay"
 # keybr-tui ships no flake.lock, so its inputs need pins of their own.
 [inputs.keybr-tui-nixpkgs]
 url = "github:nixos/nixpkgs/nixos-unstable"
+group = "cli"
 
 [inputs.rust-overlay]
 url = "github:oxalica/rust-overlay"
+group = "cli"
 
 [inputs.rust-overlay.follows]
 nixpkgs = "keybr-tui-nixpkgs"
 
 [inputs.lig]
 url = "github:KevenGoncalves/lig"
+group = "cli"
 
 [inputs.lig.follows]
 nixpkgs = "nixpkgs"
@@ -183,15 +200,18 @@ group = "ai"
 
 [inputs.llm-agents]
 url = "github:numtide/llm-agents.nix"
+group = "ai"
 
 [inputs.mangowc]
 url = "github:DreamMaoMao/mangowc"
+group = "desktop"
 
 [inputs.mangowc.follows]
 nixpkgs = "nixpkgs"
 
 [inputs.mcp-hub]
 url = "github:ravitemer/mcp-hub"
+group = "ai"
 
 [inputs.mesh-llm]
 url = "github:Sammyalhashe/mesh-llm-flake"
@@ -205,31 +225,39 @@ url = "github:fort-nix/nix-bitcoin/release"
 
 [inputs.nix-flatpak]
 url = "github:gmodena/nix-flatpak"
+group = "base"
 
 [inputs.nixos-hardware]
 url = "github:NixOS/nixos-hardware/master"
+group = "base"
 
 [inputs.nixos-wsl]
 url = "github:nix-community/NixOS-WSL/main"
+group = "base"
 
 [inputs.nixpkgs]
 url = "github:nixos/nixpkgs/nixos-unstable"
+group = "base"
 
 [inputs.nixvim]
 url = "github:Sammyalhashe/nixvim"
+group = "cli"
 
 [inputs.nur]
 url = "github:nix-community/NUR"
+group = "base"
 
 # Private repo, so ssh rather than github:.
 [inputs.phar-liquidity-bot]
 url = "git+ssh://git@github.com/Sammyalhashe/phar-liquidity-bot"
+group = "finance"
 
 [inputs.phar-liquidity-bot.follows]
 nixpkgs = "nixpkgs"
 
 [inputs.plasma-manager]
 url = "github:pjones/plasma-manager"
+group = "base"
 
 [inputs.plasma-manager.follows]
 home-manager = "home-manager"
@@ -237,6 +265,7 @@ nixpkgs = "nixpkgs"
 
 [inputs.rex]
 url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz"
+group = "cli"
 
 [inputs.rex.follows]
 nixpkgs = "nixpkgs"
@@ -245,45 +274,53 @@ nixpkgs = "nixpkgs"
 # ~30 packages against its own pin. Consumed only with host.useRyokuDesktop.
 [inputs.ryoku]
 url = "github:Ryoku-dev/Ryoku-on-NixOS"
+group = "desktop"
 
 [inputs.sops-nix]
 url = "github:Mic92/sops-nix"
+group = "tooling"
 
 [inputs.sops-nix.follows]
 nixpkgs = "nixpkgs"
 
 [inputs.stylix]
 url = "github:nix-community/stylix"
+group = "base"
 
 [inputs.stylix.follows]
 nixpkgs = "nixpkgs"
 
 [inputs.tack]
 url = "github:manic-systems/tack"
+group = "tooling"
 
 [inputs.tack.follows]
 nixpkgs = "nixpkgs"
 
 [inputs.terminal-browser]
 url = "github:Sammyalhashe/terminal-browser-flake"
+group = "cli"
 
 [inputs.terminal-browser.follows]
 nixpkgs = "nixpkgs"
 
 [inputs.terminus]
 url = "github:Sammyalhashe/terminus-nix"
+group = "homelab"
 
 [inputs.terminus.follows]
 nixpkgs = "nixpkgs"
 
 [inputs.todo]
 url = "github:Sammyalhashe/simple-zig-todo-sqlite"
+group = "cli"
 
 [inputs.todo.follows]
 nixpkgs = "nixpkgs"
 
 [inputs.trading-bot-flake]
 url = "github:Sammyalhashe/trading-bot-flake"
+group = "finance"
 
 [inputs.trading-bot-flake.follows]
 nixpkgs = "nixpkgs"
@@ -291,12 +328,14 @@ sops-nix = "sops-nix"
 
 [inputs.treefmt-nix]
 url = "github:numtide/treefmt-nix"
+group = "tooling"
 
 [inputs.treefmt-nix.follows]
 nixpkgs = "nixpkgs"
 
 [inputs.ttt]
 url = "github:eugenioenko/ttt"
+group = "cli"
 
 [inputs.ttt.follows]
 flake-utils = "flake-utils"
@@ -304,6 +343,7 @@ nixpkgs = "nixpkgs"
 
 [inputs.vicinae-quick-notes]
 url = "github:Sammyalhashe/vicinae-quick-notes"
+group = "desktop"
 
 [inputs.vicinae-quick-notes.follows]
 nixpkgs = "nixpkgs"
@@ -311,6 +351,7 @@ vicinae = "home-modules/vicinae"
 
 [inputs.wallet-watcher]
 url = "github:Sammyalhashe/wallet-watcher"
+group = "finance"
 
 [inputs.wallet-watcher.follows]
 flake-utils = "flake-utils"
@@ -318,12 +359,14 @@ nixpkgs = "nixpkgs"
 
 [inputs.rom]
 url = "github:manic-systems/rom"
+group = "tooling"
 
 [inputs.rom.follows]
 nixpkgs = "nixpkgs"
 
 [inputs.roleradar]
 url = "github:Sammyalhashe/roleradar"
+group = "homelab"
 
 [inputs.roleradar.follows]
 nixpkgs = "nixpkgs"
