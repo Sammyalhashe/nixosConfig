@@ -58,6 +58,7 @@ in
   host.isHeadless = true;
   host.enableMonitoring = true;
   host.enableCoinbaseSweep = true;
+  host.enableFuckDataBrokers = true;
 
   # Thermal management for lid-closed operation
   services.thermald.enable = true;
