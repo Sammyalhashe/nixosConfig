@@ -59,6 +59,8 @@ in
   host.enableMonitoring = true;
   host.enableCoinbaseSweep = true;
   host.enableFuckDataBrokers = true;
+  host.fuckDataBrokersAutoWeekly = true;
+  host.fuckDataBrokersSmtpUser = "sammy@salh.xyz";
 
   # Thermal management for lid-closed operation
   services.thermald.enable = true;
