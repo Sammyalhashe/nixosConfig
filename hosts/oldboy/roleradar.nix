@@ -3,9 +3,11 @@
   imports = [ inputs.roleradar.nixosModules.default ];
 
   sops.secrets.roleradar_secret_key = { };
+  sops.secrets.roleradar_mcp_token = { };
   sops.templates."roleradar-env".content = ''
     ROLERADAR_SECRET_KEY=${config.sops.placeholder.roleradar_secret_key}
     ROLERADAR_VAPID_SUBJECT=mailto:sammy@salh.xyz
+    ROLERADAR_MCP_TOKEN=${config.sops.placeholder.roleradar_mcp_token}
   '';
 
   # Published by the remote-managed picloud tunnel: its public hostname
