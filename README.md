@@ -74,7 +74,9 @@ tack update cli        # update one group
 tack update nixvim     # or a single pin
 ```
 
-A bare `tack update` moves every pin, so always name a group or pin.
+A bare `tack update` moves every pin, so always name a group or pin. tack
+needs a GitHub token; the installed `tack` borrows `gh`'s github.com login
+when `GH_TOKEN` is unset (`gh auth login -h github.com` once per machine).
 
 | Group | Pins | Why together |
 | :--- | :--- | :--- |
