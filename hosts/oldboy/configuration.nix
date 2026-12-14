@@ -61,6 +61,8 @@ in
   host.enableFuckDataBrokers = true;
   host.fuckDataBrokersAutoWeekly = true;
   host.fuckDataBrokersSmtpUser = "sammy@salh.xyz";
+  # Under ~/projects so Hermes reaches it through its bindfs view.
+  host.fuckDataBrokersHome = "/home/salhashemi2/projects/fuck-data-brokers";
 
   # Thermal management for lid-closed operation
   services.thermald.enable = true;
