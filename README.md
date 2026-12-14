@@ -78,6 +78,13 @@ A bare `tack update` moves every pin, so always name a group or pin. tack
 needs a GitHub token; the installed `tack` borrows `gh`'s github.com login
 when `GH_TOKEN` is unset (`gh auth login -h github.com` once per machine).
 
+Every input follows `nixpkgs` at every depth (`[all_follow]`), so there is one
+nixpkgs to build against. Pins that need their own opt out with
+`exclude_follow = ["nixpkgs"]`: `home-modules` (vicinae's cache), `llm-agents`
+(numtide's cache), `ryoku`, `nix-bitcoin`, `hermes-agent` (own uv2nix stack) and
+`nixvim` (tracks nixvim main, which can be a release ahead of this nixpkgs;
+drop the opt-out once `base` catches up).
+
 | Group | Pins | Why together |
 | :--- | :--- | :--- |
 | `base` | nixpkgs, home-manager, stylix, plasma-manager, nur, nixos-hardware, nixos-wsl, nix-flatpak, flake-utils | home-manager, stylix and plasma-manager track nixpkgs' options; bumping them apart breaks evaluation. Rebuilds everything. |
