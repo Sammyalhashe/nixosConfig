@@ -6,12 +6,16 @@
   ...
 }:
 let
-  # Home directories on oldboy that the unprivileged `hermes` service user is
-  # granted read+write access to (via POSIX ACLs + ReadWritePaths below).
+  # Home directories on oldboy that the unprivileged `hermes` service user may
+  # read and write, through the ownership-mapped views below.
   sharedDirs = [
     "/home/salhashemi2/nixosConfig"
     "/home/salhashemi2/projects"
   ];
+
+  # bindfs view of a shared dir: salhashemi2's files appear as hermes's, and
+  # whatever hermes writes lands on disk as salhashemi2:users, whatever its mode.
+  hermesView = dir: "/var/lib/hermes-views${dir}";
 
   # The same skills bundle the interactive harnesses get via the ai-skills
   # home-manager module. `<pkg>/claude` holds one directory per skill, each with
@@ -348,17 +352,32 @@ in
       # writes. These entries merge with the module's ReadWritePaths
       # (/var/lib/hermes*) to permit writes into the shared home directories.
       ReadWritePaths = sharedDirs;
+      # Inside the service only, each shared dir is replaced by its mapped view.
+      BindPaths = map (dir: "${hermesView dir}:${dir}") sharedDirs;
     };
+    unitConfig.RequiresMountsFor = map hermesView sharedDirs;
 
   };
 
-  # 5. Grant the unprivileged hermes user read+write on the shared home dirs.
-  #    ProtectHome=false (module default) already lets the service see /home;
-  #    these ACLs open up exactly the chosen subdirs — plus traverse-only on the
-  #    home root — without exposing the rest of the home directory. The recursive
-  #    `A+` lines stamp existing files and add default ACLs so new files inherit
-  #    access for both hermes and salhashemi2 (hermes writes as hermes:hermes
-  #    under UMask=0007, which would otherwise lock you out of files it creates).
+  system.fsPackages = [ pkgs.bindfs ];
+  fileSystems = lib.listToAttrs (
+    map (
+      dir:
+      lib.nameValuePair (hermesView dir) {
+        device = dir;
+        fsType = "fuse.bindfs";
+        noCheck = true;
+        options = [
+          "map=salhashemi2/hermes:@users/@hermes"
+          "x-systemd.requires-mounts-for=${dir}"
+          "nofail"
+        ];
+      }
+    ) sharedDirs
+  );
+
+  # 5. Let hermes reach the shared dirs (now bind-mounted views) without
+  #    exposing the rest of the home directory.
   systemd.tmpfiles.rules = [
     # Enforce 0711 mode so the ACL mask permits directory traversal
     "z /home/salhashemi2 0711 salhashemi2 users - -"
@@ -367,6 +386,5 @@ in
     # Traverse-only into the home root: descend to the shared subdirs without
     # being able to list or read anything else in the home directory.
     "a+ /home/salhashemi2 - - - - u:hermes:x"
-  ]
-  ++ map (dir: "A+ ${dir} - - - - u:hermes:rwX,d:u:hermes:rwX,d:u:salhashemi2:rwX") sharedDirs;
+  ];
 }
