@@ -86,8 +86,9 @@ A bare `tack update` moves every pin, so always name a group or pin.
 | `homelab` | engineer-drill, terminus, roleradar | My self-hosted apps on oldboy |
 | `finance` | trading-bot-flake, wallet-watcher, phar-liquidity-bot, kaspa-ng | Trading and wallet apps |
 
-`nix-bitcoin` is deliberately in no group: it runs bitcoind and LND, so update
-it on its own (`tack update nix-bitcoin`). `hermes-agent` is pinned to a tag;
+`nix-bitcoin` is deliberately in no group and frozen: it runs bitcoind and
+LND, so even a bare `tack update` leaves it alone. Move it only by naming it
+(`tack update nix-bitcoin`). `hermes-agent` is pinned to a tag;
 edit its URL to upgrade it, and update the `ai` group from a home machine since
 the work proxy blocks that download.
 
