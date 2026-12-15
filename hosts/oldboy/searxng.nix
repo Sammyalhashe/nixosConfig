@@ -22,6 +22,13 @@
         "html"
         "json"
       ];
+      # Brave returns host-less redirect links ("http:///go/v1/...") from here.
+      engines = [
+        {
+          name = "brave";
+          disabled = true;
+        }
+      ];
     };
   };
 }
