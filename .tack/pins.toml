@@ -341,14 +341,6 @@ group = "tooling"
 [inputs.treefmt-nix.follows]
 nixpkgs = "nixpkgs"
 
-[inputs.ttt]
-url = "github:eugenioenko/ttt"
-group = "cli"
-
-[inputs.ttt.follows]
-flake-utils = "flake-utils"
-nixpkgs = "nixpkgs"
-
 [inputs.vicinae-quick-notes]
 url = "github:Sammyalhashe/vicinae-quick-notes"
 group = "desktop"

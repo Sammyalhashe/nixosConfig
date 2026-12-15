@@ -46,7 +46,6 @@
     "todo": "github:Sammyalhashe/simple-zig-todo-sqlite",
     "trading-bot-flake": "github:Sammyalhashe/trading-bot-flake",
     "treefmt-nix": "github:numtide/treefmt-nix",
-    "ttt": "github:eugenioenko/ttt",
     "vicinae-quick-notes": "github:Sammyalhashe/vicinae-quick-notes",
     "wallet-watcher": "github:Sammyalhashe/wallet-watcher"
   },
@@ -462,15 +461,6 @@
     "rev": "790751ff7fd3801feeaf96d7dc416a8d581265ba",
     "narHash": "sha256-pc20NRoMdiar8oPQceQT47UUZMBTiMdUuWrYu2obUP0=",
     "lastModified": 1775636079,
-    "public": true
-  },
-  "ttt": {
-    "type": "github",
-    "owner": "eugenioenko",
-    "repo": "ttt",
-    "rev": "72392bac271e8f14e928a49476e50d99b6048485",
-    "narHash": "sha256-yKyBt2aMe9QId3Do22NQyup+ZNblKbcE1R5cz2Nb/wo=",
-    "lastModified": 1790920029,
     "public": true
   },
   "vicinae-quick-notes": {
