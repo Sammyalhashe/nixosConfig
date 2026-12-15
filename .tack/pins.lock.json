@@ -360,9 +360,9 @@
     "type": "github",
     "owner": "Sammyalhashe",
     "repo": "roleradar",
-    "rev": "901325d75f4004bcfbc04d0e9b74936144fbe63a",
-    "narHash": "sha256-53JknK5/KUNRj2YfVCmMaDQ9XXlHli6GVX0wJX5zLKk=",
-    "lastModified": 1797297942,
+    "rev": "91ba6667a2a71b91513949c88aa52a1762e7daad",
+    "narHash": "sha256-wNBd9GdsLU0uJx8XNsERzF8jqo4iUEv8Iloxs4okDsM=",
+    "lastModified": 1797298818,
     "public": true
   },
   "rom": {
