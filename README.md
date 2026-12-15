@@ -15,7 +15,7 @@ Host metadata (LAN IP, hostname, architecture, comin opt-out) lives in
 | homebase | x86_64 | Desktop, RTX 3070: KDE, plus a Ryoku boot entry; Monero node | Manual (`comin = false`) |
 | starship | x86_64 | ASUS laptop: KDE, plus Mango and Ryoku boot entries | Manual (no LAN IP) |
 | mothership | x86_64 | Headless: Bitcoin/LND and Kaspa nodes, LLM serving, builds every host for Cachix | comin |
-| oldboy | x86_64 | Headless: Cloudflare tunnel, Prometheus/Grafana/Loki, Hermes agent, self-hosted apps | comin |
+| oldboy | x86_64 | Headless: Cloudflare tunnel, Prometheus/Grafana/Loki, Hermes agent, self-hosted apps, data-broker opt-out (forms page on LAN :8099) | comin |
 | filestore | aarch64 | Raspberry Pi 4: Nextcloud | comin |
 | starshipwsl | x86_64 | WSL | Manual |
 | homebasewsl | x86_64 | WSL | Manual |

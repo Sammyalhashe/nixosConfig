@@ -16,7 +16,7 @@ the devshell.
 | homebase | x86_64 | Desktop, RTX 3070: KDE, plus a Ryoku specialisation; Monero node | Manual (`comin = false`) |
 | starship | x86_64 | ASUS laptop: KDE, plus Mango and Ryoku specialisations | Manual (no LAN IP) |
 | mothership | x86_64 | Headless: Bitcoin/LND, Kaspa, LLM serving (llama.cpp, LiteLLM), Cachix builder | comin |
-| oldboy | x86_64 | Headless: Cloudflare tunnel, Prometheus/Grafana/Loki, Hermes agent, self-hosted apps | comin |
+| oldboy | x86_64 | Headless: Cloudflare tunnel, Prometheus/Grafana/Loki, Hermes agent, self-hosted apps, data-broker opt-out (forms page on LAN :8099) | comin |
 | filestore | aarch64 | Raspberry Pi 4: Nextcloud | comin |
 | starshipwsl | x86_64 | WSL | Manual |
 | homebasewsl | x86_64 | WSL | Manual |
