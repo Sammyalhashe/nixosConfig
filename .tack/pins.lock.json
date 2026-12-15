@@ -318,9 +318,9 @@
     "type": "github",
     "owner": "Sammyalhashe",
     "repo": "nixvim",
-    "rev": "6e2d1895d9613e024e54604ac573f7c1a8fb9909",
-    "narHash": "sha256-s+aH/MIIUJaXmRruQVhcO09UPjRRlZPjLDNkj+A/Tek=",
-    "lastModified": 1797260070,
+    "rev": "90e3a4ece1e1e357249fcd4a8ef2f808daafbc81",
+    "narHash": "sha256-6Es8zhEgSb7z2nu8mL3IY8I2kRbcGVSwZ7l9ek3374w=",
+    "lastModified": 1797351941,
     "public": true
   },
   "nur": {
