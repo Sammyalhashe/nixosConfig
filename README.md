@@ -90,7 +90,7 @@ drop the opt-out once `base` catches up).
 | `base` | nixpkgs, home-manager, stylix, plasma-manager, nur, nixos-hardware, nixos-wsl, nix-flatpak, flake-utils | home-manager, stylix and plasma-manager track nixpkgs' options; bumping them apart breaks evaluation. Rebuilds everything. |
 | `tooling` | comin, deploy-rs, sops-nix, tack, rom, devshell, treefmt-nix | Builds and delivers the configs; check a deploy still works after bumping |
 | `desktop` | home-modules, vicinae-quick-notes, bloomberg-theme, hyprlock, mangowc, ryoku | Sessions and theme; vicinae-quick-notes follows `home-modules/vicinae` |
-| `cli` | nixvim, jj-starship, lig, ttt, terminal-browser, todo, fromscratch, rex, keybr-tui, keybr-tui-nixpkgs, rust-overlay | Terminal apps; keybr-tui needs its own nixpkgs and rust-overlay |
+| `cli` | nixvim, jj-starship, lig, terminal-browser, todo, fromscratch, rex, keybr-tui, keybr-tui-nixpkgs, rust-overlay | Terminal apps; keybr-tui needs its own nixpkgs and rust-overlay |
 | `ai` | hermes-agent, llama-cpp, nixpkgs-ai, flake-parts, mesh-llm, llm-agents, mcp-hub, ai-skills | Agents and the LLM stack; llama.cpp has its own nixpkgs so it moves without the system's |
 | `homelab` | engineer-drill, terminus, roleradar | My self-hosted apps on oldboy |
 | `finance` | trading-bot-flake, wallet-watcher, phar-liquidity-bot, kaspa-ng | Trading and wallet apps |
