@@ -39,6 +39,7 @@
       gh
       jjui
       jujutsu
+      sapling
       inputs.keybr-tui.packages.${pkgs.stdenv.hostPlatform.system}.default
       inputs.terminal-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
       nmap
