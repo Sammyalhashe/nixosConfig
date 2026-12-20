@@ -89,6 +89,8 @@
 
     enableMoneroMining = lib.mkEnableOption "P2Pool and xmrig mining to the XMR_ADDRESS sops secret (needs enableMonero).";
 
+    enableNanoMining = lib.mkEnableOption "NanSwap and xmrig mining to the NANO_ADDRESS sops secret.";
+
     enableWalletWatcherConfig = lib.mkEnableOption "rendering ~/.config/wallet-watcher/config.json from the wallet address sops secrets";
 
     exposeKaspaToLan = lib.mkEnableOption ''

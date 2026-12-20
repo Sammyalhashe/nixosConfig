@@ -18,7 +18,7 @@ in
 
   host.enableBluetooth = true;
   host.enableKaspaNg = true;
-  host.enablePearld = true;
+  host.enablePearld = false;
   host.enableWalletWatcherConfig = true;
   host.enableNvidia = true;
   host.enableGreetd = false;
@@ -26,7 +26,8 @@ in
   host.enableSparrow = true;
   host.enableLiana = true;
   host.enableMonero = true;
-  host.enableMoneroMining = true;
+  host.enableMoneroMining = false;
+  host.enableNanoMining = true;
   # Restricted RPC serves only wallet-safe calls, for LAN wallets such as Cake Wallet.
   services.monero.extraConfig = ''
     rpc-restricted-bind-ip=0.0.0.0
