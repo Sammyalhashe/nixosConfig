@@ -25,7 +25,7 @@ python3Packages.buildPythonApplication rec {
 
   meta = {
     description = "Makes data brokers delete you: legal deletion letters, form help, reply reading and chasing";
-    homepage = "https://github.com/gary23w/f-ck_data_brokers";
+    homepage = "https://databrokers.dev/";
     license = lib.licenses.mit;
     mainProgram = "fuck-data-brokers";
     platforms = lib.platforms.linux;
