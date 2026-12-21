@@ -59,6 +59,10 @@ in
         displayName = "Sammy Al Hashemi";
         mailAddresses = [ "sammy@salh.xyz" ];
       };
+      persons.yalhash = {
+        displayName = "Yousef Al Hashemi";
+        mailAddresses = [ "yousefalhashemi20@gmail.com" ];
+      };
       groups.vaultwarden_users.members = [ "salhashemi2" ];
       systems.oauth2.vaultwarden = {
         displayName = "Vaultwarden";
@@ -72,7 +76,10 @@ in
           "profile"
         ];
       };
-      groups.roleradar_users.members = [ "salhashemi2" ];
+      groups.roleradar_users.members = [
+        "salhashemi2"
+        "yalhash"
+      ];
       systems.oauth2.roleradar = {
         displayName = "RoleRadar";
         originUrl = "https://salh.cloudflareaccess.com/cdn-cgi/access/callback";
