@@ -9,6 +9,9 @@
     ROLERADAR_SECRET_KEY=${config.sops.placeholder.roleradar_secret_key}
     ROLERADAR_VAPID_SUBJECT=mailto:sammy@salh.xyz
     ROLERADAR_MCP_TOKEN=${config.sops.placeholder.roleradar_mcp_token}
+    ROLERADAR_ACCESS_TEAM_DOMAIN=salh
+    ROLERADAR_ACCESS_AUD=08143409590f1611a727f7c1574b748ae54c7b35360af874f0c04ad8fdb753d9
+    ROLERADAR_ADMIN_EMAILS=sammy@salh.xyz
   '';
 
   # Published by the remote-managed picloud tunnel: its public hostname
