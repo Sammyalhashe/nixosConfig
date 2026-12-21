@@ -53,9 +53,9 @@
     "type": "github",
     "owner": "Sammyalhashe",
     "repo": "skills",
-    "rev": "797ca5459399f66f07bb169ad9d875a56622f4ec",
-    "narHash": "sha256-09VFZQJU5Trhhy1lFVMAi34v+LyUiBF+Qb51jTKSPe4=",
-    "lastModified": 1797870110,
+    "rev": "fd4d70fc3d929cc30a57bfaa94b3da834f0fea4b",
+    "narHash": "sha256-E9iRSUIAqOSINHhALMfvMhaWOyV5yf/casfeckCv4ho=",
+    "lastModified": 1797872203,
     "public": true
   },
   "bloomberg-theme": {
