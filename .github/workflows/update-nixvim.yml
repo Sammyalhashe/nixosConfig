@@ -26,13 +26,16 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.PHAR_DEPLOY_KEY }}
       - uses: DeterminateSystems/nix-installer-action@v23
+      - run: nix run github:manic-systems/tack -- update nixvim
+        env:
+          GH_TOKEN: ${{ github.token }}
       - id: update
-        uses: DeterminateSystems/update-flake-lock@v29
+        uses: peter-evans/create-pull-request@v7
         with:
-          inputs: nixvim
           branch: update-nixvim
-          pr-title: "deps: update nixvim"
-          commit-msg: "[flake] update nixvim input"
+          title: "deps: update nixvim"
+          commit-message: "[tack] update nixvim pin"
+          body: Automated `tack update nixvim`.
 
   # PRs opened with GITHUB_TOKEN don't trigger check.yml, so call it here.
   check:
