@@ -18,7 +18,10 @@ python3Packages.buildPythonApplication rec {
     hash = "sha256-DVm/J9ZLtnpIxCD5VH5x2H0iNdic4O7pcVxj/nxbhBU=";
   };
 
-  build-system = [ python3Packages.hatchling python3Packages.hatch-fancy-pypi-readme ];
+  build-system = [
+    python3Packages.hatchling
+    python3Packages.hatch-fancy-pypi-readme
+  ];
 
   # Upstream has no runtime dependencies; tests are run by upstream CI.
   doCheck = false;
