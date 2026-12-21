@@ -116,7 +116,7 @@ nixpkgs = "nixpkgs"
 
 # The Bloomberg proxy blocks this host, so lock or update it from a home machine.
 [inputs.hermes-agent]
-url = "github:NousResearch/hermes-agent/v2026.6.5"
+url = "github:NousResearch/hermes-agent/v2026.9.24"
 group = "ai"
 exclude_follow = ["nixpkgs"]
 
