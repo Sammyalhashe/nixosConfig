@@ -30,6 +30,7 @@ in
 
   sops.secrets.vaultwarden_sso_client_secret.owner = "kanidm";
   sops.secrets.roleradar_sso_client_secret.owner = "kanidm";
+  sops.secrets.kanidm_idm_admin_password.owner = "kanidm";
 
   services.kanidm = {
     package = pkgs.kanidmWithSecretProvisioning_1_12;
@@ -45,16 +46,16 @@ in
       };
     };
 
+    # The CLI builds credential reset links from this uri, so it must be the public one.
     client = {
       enable = true;
-      settings = {
-        uri = "https://localhost:${toString port}";
-        verify_ca = false;
-      };
+      settings.uri = "https://auth.salh.xyz";
     };
 
     provision = {
       enable = true;
+      # Without a fixed password, provisioning resets idm_admin's to a random one on every restart.
+      idmAdminPasswordFile = config.sops.secrets.kanidm_idm_admin_password.path;
       persons.salhashemi2 = {
         displayName = "Sammy Al Hashemi";
         mailAddresses = [ "sammy@salh.xyz" ];
