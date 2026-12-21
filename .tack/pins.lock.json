@@ -359,9 +359,9 @@
     "type": "github",
     "owner": "Sammyalhashe",
     "repo": "roleradar",
-    "rev": "ca629365e8b07c9a48b7553c8a92f7af17da67e5",
-    "narHash": "sha256-PKg6Xz/Nxn/r7e3WCDDMYsxmeRVR6LFyEhfaKbjiq7I=",
-    "lastModified": 1797302440,
+    "rev": "8509f86858a2b8c999006e5c16a128f40921881d",
+    "narHash": "sha256-lgAnOKIAUSUMHuoW6a3BuvnAY/hFSYwouqHIfF90538=",
+    "lastModified": 1797874321,
     "public": true
   },
   "rom": {
