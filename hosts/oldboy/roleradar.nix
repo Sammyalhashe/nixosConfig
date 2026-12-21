@@ -4,6 +4,7 @@
 
   sops.secrets.roleradar_secret_key = { };
   sops.secrets.roleradar_mcp_token = { };
+  sops.secrets.roleradar_fcm = { };
   sops.templates."roleradar-env".content = ''
     ROLERADAR_SECRET_KEY=${config.sops.placeholder.roleradar_secret_key}
     ROLERADAR_VAPID_SUBJECT=mailto:sammy@salh.xyz
@@ -21,5 +22,6 @@
       "127.0.0.1"
     ];
     environmentFile = config.sops.templates."roleradar-env".path;
+    fcmCredentialsFile = config.sops.secrets.roleradar_fcm.path;
   };
 }
