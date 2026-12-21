@@ -17,7 +17,7 @@ let
   # whatever hermes writes lands on disk as salhashemi2:users, whatever its mode.
   hermesView = dir: "/var/lib/hermes-views${dir}";
 
-  dashboardPort = 9119;
+  oldboyLanAddress = (import ../../../hosts.nix).oldboy.ip;
 
   # The same skills bundle the interactive harnesses get via the ai-skills
   # home-manager module. `<pkg>/claude` holds one directory per skill, each with
@@ -130,11 +130,11 @@ in
   };
 
   sops.secrets.hermes_dashboard_password_hash = {
-    restartUnits = [ "hermes-dashboard.service" ];
+    restartUnits = [ "hermes-backend.service" ];
   };
 
   sops.secrets.hermes_dashboard_secret = {
-    restartUnits = [ "hermes-dashboard.service" ];
+    restartUnits = [ "hermes-backend.service" ];
   };
 
   # 2. Use a sops template to dynamically generate a systemd-compatible env file
@@ -171,6 +171,16 @@ in
     ];
 
     extraDependencyGroups = [ "messaging" ];
+
+    addToSystemPackages = true;
+
+    # Backend for Hermes Desktop and the Android app. Binding the LAN address
+    # engages the username/password gate; requests must use this exact host.
+    backend = {
+      mode = "dashboard";
+      host = oldboyLanAddress;
+      port = 9119;
+    };
 
     settings = {
       # Active provider + model. `provider`/`model` are plain strings, matching
@@ -373,41 +383,20 @@ in
 
   };
 
-  # Backend for Hermes Desktop (Settings → Gateway → Remote gateway). The
-  # non-loopback bind engages the username/password gate; LAN only.
-  systemd.services.hermes-dashboard =
-    let
-      gateway = config.systemd.services.hermes-agent;
-    in
-    {
-      description = "Hermes Agent Dashboard";
-      wantedBy = [ "multi-user.target" ];
-      after = [ "network-online.target" ];
-      wants = [ "network-online.target" ];
-      inherit (gateway) path;
-      environment = removeAttrs gateway.environment [ "PATH" ];
-      unitConfig.RequiresMountsFor = map hermesView sharedDirs;
-      serviceConfig = {
-        inherit (gateway.serviceConfig)
-          User
-          Group
-          WorkingDirectory
-          EnvironmentFile
-          UMask
-          NoNewPrivileges
-          ProtectSystem
-          ProtectHome
-          ReadWritePaths
-          BindPaths
-          PrivateTmp
-          ;
-        ExecStart = "${config.services.hermes-agent.package}/bin/hermes dashboard --host 0.0.0.0 --port ${toString dashboardPort} --no-open";
-        Restart = "on-failure";
-        RestartSec = 5;
-      };
+  # Agent commands started from the app must see the same shared dirs as the gateway.
+  systemd.services.hermes-backend = {
+    serviceConfig = {
+      EnvironmentFile = [ config.sops.templates."hermes-agent-secrets.env".path ];
+      ReadWritePaths = sharedDirs;
+      BindPaths = map (dir: "${hermesView dir}:${dir}") sharedDirs;
     };
+    unitConfig.RequiresMountsFor = map hermesView sharedDirs;
+  };
 
-  networking.firewall.allowedTCPPorts = [ dashboardPort ];
+  networking.firewall.allowedTCPPorts = [ config.services.hermes-agent.backend.port ];
+
+  # The CLI shares HERMES_HOME with the services; its state is group-owned.
+  users.users.salhashemi2.extraGroups = [ config.services.hermes-agent.group ];
 
   system.fsPackages = [ pkgs.bindfs ];
   fileSystems = lib.listToAttrs (
