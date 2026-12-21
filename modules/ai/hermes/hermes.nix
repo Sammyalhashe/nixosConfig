@@ -398,6 +398,10 @@ in
   # The CLI shares HERMES_HOME with the services; its state is group-owned.
   users.users.salhashemi2.extraGroups = [ config.services.hermes-agent.group ];
 
+  # The module's environment.variables never reaches nushell, so the CLI would
+  # fall back to ~/.hermes. Session variables are applied through PAM instead.
+  environment.sessionVariables.HERMES_HOME = "${config.services.hermes-agent.stateDir}/.hermes";
+
   system.fsPackages = [ pkgs.bindfs ];
   fileSystems = lib.listToAttrs (
     map (
