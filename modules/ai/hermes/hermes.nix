@@ -17,6 +17,8 @@ let
   # whatever hermes writes lands on disk as salhashemi2:users, whatever its mode.
   hermesView = dir: "/var/lib/hermes-views${dir}";
 
+  dashboardPort = 9119;
+
   # The same skills bundle the interactive harnesses get via the ai-skills
   # home-manager module. `<pkg>/claude` holds one directory per skill, each with
   # a SKILL.md; hermes walks the tree for SKILL.md files.
@@ -127,6 +129,14 @@ in
     restartUnits = [ "hermes-agent.service" ];
   };
 
+  sops.secrets.hermes_dashboard_password_hash = {
+    restartUnits = [ "hermes-dashboard.service" ];
+  };
+
+  sops.secrets.hermes_dashboard_secret = {
+    restartUnits = [ "hermes-dashboard.service" ];
+  };
+
   # 2. Use a sops template to dynamically generate a systemd-compatible env file
   sops.templates."hermes-agent-secrets.env".content = ''
     OPENROUTER_API_KEY="${config.sops.placeholder.openrouter_api_key}"
@@ -144,6 +154,10 @@ in
     TYPESAFE_API_KEY="${config.sops.placeholder.typesafe_hermes_api_key}"
     GARMIN_API_KEY="${config.sops.placeholder.garmin_api_key}"
     NTFY_HERMES_TOKEN="${config.sops.placeholder.NTFY_HERMES_TOKEN}"
+    HERMES_DASHBOARD_BASIC_AUTH_USERNAME="salhashemi2"
+    # Single quotes: the scrypt hash is full of `$`, which must not be expanded.
+    HERMES_DASHBOARD_BASIC_AUTH_PASSWORD_HASH='${config.sops.placeholder.hermes_dashboard_password_hash}'
+    HERMES_DASHBOARD_BASIC_AUTH_SECRET="${config.sops.placeholder.hermes_dashboard_secret}"
   '';
 
   # 3. Configure the Hermes Agent Service
@@ -358,6 +372,42 @@ in
     unitConfig.RequiresMountsFor = map hermesView sharedDirs;
 
   };
+
+  # Backend for Hermes Desktop (Settings → Gateway → Remote gateway). The
+  # non-loopback bind engages the username/password gate; LAN only.
+  systemd.services.hermes-dashboard =
+    let
+      gateway = config.systemd.services.hermes-agent;
+    in
+    {
+      description = "Hermes Agent Dashboard";
+      wantedBy = [ "multi-user.target" ];
+      after = [ "network-online.target" ];
+      wants = [ "network-online.target" ];
+      inherit (gateway) path;
+      environment = removeAttrs gateway.environment [ "PATH" ];
+      unitConfig.RequiresMountsFor = map hermesView sharedDirs;
+      serviceConfig = {
+        inherit (gateway.serviceConfig)
+          User
+          Group
+          WorkingDirectory
+          EnvironmentFile
+          UMask
+          NoNewPrivileges
+          ProtectSystem
+          ProtectHome
+          ReadWritePaths
+          BindPaths
+          PrivateTmp
+          ;
+        ExecStart = "${config.services.hermes-agent.package}/bin/hermes dashboard --host 0.0.0.0 --port ${toString dashboardPort} --no-open";
+        Restart = "on-failure";
+        RestartSec = 5;
+      };
+    };
+
+  networking.firewall.allowedTCPPorts = [ dashboardPort ];
 
   system.fsPackages = [ pkgs.bindfs ];
   fileSystems = lib.listToAttrs (
