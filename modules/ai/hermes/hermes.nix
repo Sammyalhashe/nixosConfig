@@ -57,6 +57,24 @@ let
       echo "sent"
     '';
   };
+
+  hermesCfg = config.services.hermes-agent;
+  # Same derivation the module runs, so the CLI keeps the messaging extras.
+  hermesPackage = hermesCfg.package.override {
+    inherit (hermesCfg) extraPythonPackages extraDependencyGroups;
+  };
+
+  # Run as the service user: Hermes resets its home to 0700 and would leave files
+  # owned by whoever ran the CLI, so sharing it through the group doesn't hold.
+  hermesCli = pkgs.writeShellApplication {
+    name = "hermes";
+    text = ''
+      [ -r . ] || cd ${hermesCfg.workingDirectory}
+      exec /run/wrappers/bin/sudo -u ${hermesCfg.user} -- ${pkgs.coreutils}/bin/env \
+        HOME=${hermesCfg.stateDir} HERMES_HOME=${hermesCfg.stateDir}/.hermes HERMES_MANAGED=true \
+        ${hermesPackage}/bin/hermes "$@"
+    '';
+  };
 in
 {
 
@@ -171,8 +189,6 @@ in
     ];
 
     extraDependencyGroups = [ "messaging" ];
-
-    addToSystemPackages = true;
 
     # Backend for Hermes Desktop and the Android app. Binding the LAN address
     # engages the username/password gate; requests must use this exact host.
@@ -395,12 +411,7 @@ in
 
   networking.firewall.allowedTCPPorts = [ config.services.hermes-agent.backend.port ];
 
-  # The CLI shares HERMES_HOME with the services; its state is group-owned.
-  users.users.salhashemi2.extraGroups = [ config.services.hermes-agent.group ];
-
-  # The module's environment.variables never reaches nushell, so the CLI would
-  # fall back to ~/.hermes. Session variables are applied through PAM instead.
-  environment.sessionVariables.HERMES_HOME = "${config.services.hermes-agent.stateDir}/.hermes";
+  environment.systemPackages = [ hermesCli ];
 
   system.fsPackages = [ pkgs.bindfs ];
   fileSystems = lib.listToAttrs (
