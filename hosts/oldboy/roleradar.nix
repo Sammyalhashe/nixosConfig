@@ -1,4 +1,4 @@
-{ config, inputs, ... }:
+{ config, inputs, pkgs, ... }:
 {
   imports = [ inputs.roleradar.nixosModules.default ];
 
@@ -26,5 +26,7 @@
     ];
     environmentFile = config.sops.templates."roleradar-env".path;
     fcmCredentialsFile = config.sops.secrets.roleradar_fcm.path;
+    cliProviders = [ "claude" "codex" ];
+    extraPath = [ pkgs.claude-code pkgs.codex ];
   };
 }
