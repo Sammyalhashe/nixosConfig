@@ -71,6 +71,8 @@
 
     enableKaspad = lib.mkEnableOption "Whether to run a kaspad (rusty-kaspa) node.";
 
+    enableAvalanchego = lib.mkEnableOption "Whether to run an Avalanche mainnet node (avalanchego).";
+
     enablePearld = lib.mkEnableOption "Whether to run a Pearl full node (pearld) and install its wallet tools.";
 
     pearlNetwork = lib.mkOption {

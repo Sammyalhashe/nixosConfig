@@ -79,6 +79,10 @@ in
   # sync their own. Firewall holes live in modules/crypto/kaspad.nix.
   host.exposeKaspaToLan = true;
 
+  # Avalanche node, the base for staking as a validator. P2P port is opened in
+  # modules/crypto/avalanchego.nix; forward 9651 on the router.
+  host.enableAvalanchego = false;
+
   # Liana. This host is headless, so modules/crypto/liana.nix installs lianad
   # (the daemon) rather than the GUI -- see the comment there.
   host.enableLiana = true;

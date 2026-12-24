@@ -3,6 +3,7 @@
 }:
 {
   imports = [
+    ./avalanchego.nix
     ./coinbase-sweep.nix
     ./kaspa-ng.nix
     ./kaspad.nix
