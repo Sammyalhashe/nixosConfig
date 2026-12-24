@@ -142,6 +142,8 @@
 
     enableWebdav = lib.mkEnableOption "Whether to mount the Nextcloud WebDAV share via davfs2/autofs.";
 
+    enableNextcloudBackup = lib.mkEnableOption "Whether to restic-back up Nextcloud (files, config and a Postgres dump) to the Synology NAS over the tailnet (SFTP).";
+
     enableCloudflaredTunnel = lib.mkEnableOption "Whether to run a cloudflared tunnel connector (picloud).";
   };
 }

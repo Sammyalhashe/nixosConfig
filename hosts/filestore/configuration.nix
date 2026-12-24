@@ -79,6 +79,7 @@ in
     ./mediarium.nix
     ./supernote-quicknotes-sync.nix
     ./kanidm.nix
+    ./nextcloud-backup.nix
   ];
 
   sops.secrets.filestore_user_password = { };
