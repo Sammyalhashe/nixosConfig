@@ -15,6 +15,7 @@
     bambu-studio
     openscad
     goose-desktop
+    grok-build
     bisq2
     status-im
     (appimageTools.wrapType2 {
