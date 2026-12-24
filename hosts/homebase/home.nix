@@ -10,6 +10,10 @@
     ../../homeManagerModules
   ];
 
+  # The TUI is a client. This user service is the server it dials on
+  # 127.0.0.1:5000. The database lives in the service state directory.
+  programs.budget-tui.backend.enable = true;
+
   home.packages = with pkgs; [
     (callPackage ../../pkgs/spotify-dl.nix { })
     bambu-studio

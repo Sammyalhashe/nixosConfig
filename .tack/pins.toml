@@ -357,6 +357,14 @@ group = "finance"
 flake-utils = "flake-utils"
 nixpkgs = "nixpkgs"
 
+[inputs.budget-backend]
+url = "git+ssh://git@github.com/Sammyalhashe/budget_backend_ocaml"
+group = "finance"
+
+[inputs.budget-backend.follows]
+flake-utils = "flake-utils"
+wallet-watcher = "wallet-watcher"
+
 [inputs.rom]
 url = "github:manic-systems/rom"
 group = "tooling"

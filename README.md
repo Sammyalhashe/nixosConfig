@@ -93,7 +93,7 @@ drop the opt-out once `base` catches up).
 | `cli` | nixvim, jj-starship, lig, terminal-browser, todo, fromscratch, rex, keybr-tui, keybr-tui-nixpkgs, rust-overlay | Terminal apps; keybr-tui needs its own nixpkgs and rust-overlay |
 | `ai` | hermes-agent, llama-cpp, nixpkgs-ai, flake-parts, mesh-llm, llm-agents, mcp-hub, ai-skills | Agents and the LLM stack; llama.cpp has its own nixpkgs so it moves without the system's |
 | `homelab` | engineer-drill, terminus, roleradar | My self-hosted apps on oldboy |
-| `finance` | trading-bot-flake, wallet-watcher, phar-liquidity-bot, kaspa-ng | Trading and wallet apps |
+| `finance` | trading-bot-flake, wallet-watcher, budget-backend, phar-liquidity-bot, kaspa-ng | Trading and wallet apps |
 
 `nix-bitcoin` is deliberately in no group and frozen: it runs bitcoind and
 LND, so even a bare `tack update` leaves it alone. Move it only by naming it

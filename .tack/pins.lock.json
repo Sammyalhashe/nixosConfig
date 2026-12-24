@@ -2,6 +2,7 @@
   "$declared": {
     "ai-skills": "github:Sammyalhashe/skills",
     "bloomberg-theme": "github:Sammyalhashe/bloomberg-theme",
+    "budget-backend": "git+ssh://git@github.com/Sammyalhashe/budget_backend_ocaml",
     "comin": "github:nlewo/comin",
     "deploy-rs": "github:serokell/deploy-rs",
     "devshell": "github:numtide/devshell",
@@ -66,6 +67,14 @@
     "narHash": "sha256-t3ikIHM8VskGNDCjZ5VoGoEYXmO0w/KMhErd5wOBOd0=",
     "lastModified": 1792041241,
     "public": true
+  },
+  "budget-backend": {
+    "type": "git",
+    "url": "ssh://git@github.com/Sammyalhashe/budget_backend_ocaml",
+    "ref": "HEAD",
+    "rev": "f53d71d737c7bdf7838a403bd9eccc5ac426dcdb",
+    "narHash": "sha256-7//daw2QyQpetScPm/tMOI0hQc0idFVoGUXdAZqax64=",
+    "lastModified": 1798154881
   },
   "comin": {
     "type": "github",

@@ -8,10 +8,12 @@
 {
   imports = [
     ./hunk.nix
+    ./budget-tui.nix
     inputs.wallet-watcher.homeManagerModules.default
   ];
 
   programs.wallet-watcher.enable = true;
+  programs.budget-tui.enable = true;
 
   home.packages =
     with pkgs;
