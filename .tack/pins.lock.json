@@ -72,9 +72,9 @@
     "type": "git",
     "url": "ssh://git@github.com/Sammyalhashe/budget_backend_ocaml",
     "ref": "HEAD",
-    "rev": "f53d71d737c7bdf7838a403bd9eccc5ac426dcdb",
-    "narHash": "sha256-7//daw2QyQpetScPm/tMOI0hQc0idFVoGUXdAZqax64=",
-    "lastModified": 1798154881
+    "rev": "cb64262a0d3d1f1ebc7c28c04379f1bbad18eb58",
+    "narHash": "sha256-wuOfjDRe0JyI072xA0cM44hCoxr/hHMEXGVZTnp93cQ=",
+    "lastModified": 1798173072
   },
   "comin": {
     "type": "github",
