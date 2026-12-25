@@ -11,6 +11,7 @@
   ];
 
   home.packages = with pkgs; [
+    (callPackage ../../pkgs/spotify-dl.nix { })
     bambu-studio
     openscad
     goose-desktop
