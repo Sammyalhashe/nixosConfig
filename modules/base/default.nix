@@ -28,6 +28,8 @@
     LC_TIME = "en_US.UTF-8";
   };
 
+  services.guix.enable = lib.mkDefault true;
+
   # Weekly hard-linking of duplicate store files, alongside the weekly GC set
   # in flake.nix's baseConfig (which can't hold this: ryoku's home-manager
   # config shares it and has no nix.optimise).
