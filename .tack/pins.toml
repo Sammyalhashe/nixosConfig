@@ -229,6 +229,10 @@ url = "github:fort-nix/nix-bitcoin/release"
 frozen = "37931e52881956c7d6ace2f56415f54b012000a1"
 exclude_follow = ["nixpkgs"]
 
+[inputs.ncro]
+url = "github:manic-systems/ncro"
+group = "base"
+
 [inputs.nix-flatpak]
 url = "github:gmodena/nix-flatpak"
 group = "base"

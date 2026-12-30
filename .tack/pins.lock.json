@@ -24,6 +24,7 @@
     "mangowc": "github:DreamMaoMao/mangowc",
     "mcp-hub": "github:ravitemer/mcp-hub",
     "mesh-llm": "github:Sammyalhashe/mesh-llm-flake",
+    "ncro": "github:manic-systems/ncro",
     "nix-bitcoin": "github:fort-nix/nix-bitcoin/release",
     "nix-flatpak": "github:gmodena/nix-flatpak",
     "nixos-hardware": "github:NixOS/nixos-hardware/master",
@@ -267,6 +268,15 @@
     "rev": "cc12a171afe737235bedd1aa4f82a218d75aba76",
     "narHash": "sha256-hVhv5IsC+9ocgm9rNqvnD9MaHds4ZGHnJrlHBy1JiSQ=",
     "lastModified": 1793911675,
+    "public": true
+  },
+  "ncro": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "ncro",
+    "rev": "45aa2149b43dee4f14e149999e6553194c0e20c1",
+    "narHash": "sha256-seIR4yVCQcCjETPQPBMjF0gS7pNZtLJbB8IgsEXSSMk=",
+    "lastModified": 1798161819,
     "public": true
   },
   "nix-bitcoin": {

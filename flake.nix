@@ -72,26 +72,8 @@
         };
       };
 
-      # Extra binary caches (vicinae launcher, numtide's llm-agents, tack). NixOS hosts
-      # only: on ryoku these would land in the user's nix.conf, which the Arch
-      # nix-daemon ignores for untrusted users -- set them in /etc/nix/nix.conf
-      # there instead.
-      binaryCaches = {
-        nix.settings.extra-substituters = [
-          "https://vicinae.cachix.org"
-          "https://cache.numtide.com"
-          "https://cache.manic.systems"
-        ];
-        nix.settings.extra-trusted-public-keys = [
-          "vicinae.cachix.org-1:1kDrfienkGHPYbkpNj1mWTr7Fm1+zcenzgTizIcI3oc="
-          "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
-          "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
-        ];
-      };
-
       # Modules shared by every host.
       commonModules = [
-        binaryCaches
         baseConfig
         ./modules
         sops-nix.nixosModules.sops

@@ -15,7 +15,6 @@
     ./monitoring
     ./networking
     ./options.nix
-    ./security/cachix.nix
     ./security/sops.nix
     ./security/trusted-keys.nix
     ./services
