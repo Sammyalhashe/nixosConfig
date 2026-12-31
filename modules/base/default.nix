@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   ...
@@ -56,11 +57,14 @@
   # LAN name resolution. Kept as a literal rather than derived from hosts.nix
   # because raspberrypi (11.125.37.99) is not a NixOS host and so has no entry
   # there; folding it in is a follow-up.
-  networking.extraHosts = lib.mkDefault ''
-    11.125.37.101 mothership
-    11.125.37.175 oldboy
-    11.125.37.99  raspberrypi
-    11.125.37.98  filestore
-    11.125.37.135 homebase
-  '';
+  # WSL generates /etc/hosts itself, which makes extraHosts a no-op there.
+  networking.extraHosts = lib.mkIf (!config.host.isWsl) (
+    lib.mkDefault ''
+      11.125.37.101 mothership
+      11.125.37.175 oldboy
+      11.125.37.99  raspberrypi
+      11.125.37.98  filestore
+      11.125.37.135 homebase
+    ''
+  );
 }

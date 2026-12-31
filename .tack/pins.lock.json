@@ -135,9 +135,9 @@
     "type": "github",
     "owner": "Sammyalhashe",
     "repo": "fromscratch",
-    "rev": "7c7d24dd2d4e6f2ba22da486e52a7412fdd1603e",
-    "narHash": "sha256-JBxcakb+kA5d7UR7y46Wnq4331VhkBb7tH7kBSfIq5w=",
-    "lastModified": 1769383648,
+    "rev": "2d9f136bfd94b120a22595c3aa71c85dc2693ca5",
+    "narHash": "sha256-fc1g7PKQEu+uxQJ0twwUl1inzvViivUPNV6jDl78jIc=",
+    "lastModified": 1798743219,
     "public": true
   },
   "hermes-agent": {
@@ -247,9 +247,9 @@
     "type": "github",
     "owner": "DreamMaoMao",
     "repo": "mangowc",
-    "rev": "700a5c452b09b51cace2b4e11d85af2861aad52e",
-    "narHash": "sha256-c3F4aZXLWl96eYbDiP9Guu0w7+EAFyMLyqSoMO39IyQ=",
-    "lastModified": 1776575838,
+    "rev": "bc7628b46aadaf79b2567855ab5117f07722fc09",
+    "narHash": "sha256-Oy2hRIIGZ9FlVQt6rpeju163Ht6C54/LcxDmmg2LZ8g=",
+    "lastModified": 1798732893,
     "public": true
   },
   "mcp-hub": {
@@ -459,9 +459,9 @@
     "type": "github",
     "owner": "Sammyalhashe",
     "repo": "simple-zig-todo-sqlite",
-    "rev": "da385cb7b23f0f9cd1820bfa483ee82bcf0a6d6c",
-    "narHash": "sha256-JEBk3u+pva7lESFsIZwGHfvAoI3Gb84fSPW0ogIHuwg=",
-    "lastModified": 1793732358,
+    "rev": "65a983c2dc690cb75239a834dc08c1e582cf827d",
+    "narHash": "sha256-hPIU+ttN+E5Mihu/H24aXIEVA5j6CbvcHfpzi1ZTyOE=",
+    "lastModified": 1798741863,
     "public": true
   },
   "trading-bot-flake": {

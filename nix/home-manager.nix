@@ -21,6 +21,8 @@ let
         inputs.stylix.homeModules.stylix
         { stylix.overlays.enable = false; }
       ];
+  hmHasStylix =
+    stylixModule != [ ] || (config.stylix.enable && config.stylix.homeManagerIntegration.autoImport);
 in
 {
   config = {
@@ -51,7 +53,9 @@ in
             inputs.todo.homeManagerModules.default
           ];
         services.todo.enable = false;
-      };
+      }
+      # Nothing here uses rofi, and stylix's target still sets the renamed programs.rofi.font.
+      // lib.optionalAttrs hmHasStylix { stylix.targets.rofi.enable = false; };
 
       backupFileExtension = "backup";
       # Tools like Claude and Codex rewrite their managed files, so a stale .backup must not block activation.

@@ -27,12 +27,12 @@ let
     glib
     atk
     gtk3
-    xorg.libX11
-    xorg.libX11.out
-    xorg.libxcb
-    xorg.libXcursor
-    xorg.libXi
-    xorg.libXrender
+    libx11
+    libx11.out
+    libxcb
+    libxcursor
+    libxi
+    libxrender
   ];
 in
 pkgs.stdenv.mkDerivation (finalAttrs: {

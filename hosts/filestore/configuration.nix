@@ -194,12 +194,8 @@ in
   };
 
   # Add this to move container data to the SSD
-  virtualisation.containers.storage.settings = {
-    storage = {
-      driver = "overlay";
-      graphroot = "/podman-storage";
-    };
-  };
+  virtualisation.containers.storage.settings.storage.driver = "overlay";
+  virtualisation.containers.storage.rootful.settings.storage.graphroot = "/podman-storage";
 
   virtualisation = {
     podman = {

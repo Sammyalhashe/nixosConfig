@@ -14,7 +14,7 @@ let
 in
 {
   home.activation.syncSkateKeys = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    SKATE_BIN="${pkgs.nur.repos.charmbracelet.skate}/bin/skate"
+    SKATE_BIN="${pkgs.skate}/bin/skate"
 
     sync_key() {
       local secret_name="$1"

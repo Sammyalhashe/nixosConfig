@@ -21,13 +21,13 @@
       # common applications
       git
 
-      # nur repos
-      pkgs.nur.repos.charmbracelet.glow
-      pkgs.nur.repos.charmbracelet.mods
-      pkgs.nur.repos.charmbracelet.skate
-      pkgs.nur.repos.charmbracelet.crush
-      pkgs.nur.repos.charmbracelet.pop
-      pkgs.nur.repos.charmbracelet.gum
+      # charmbracelet, from nixpkgs: their NUR builds read the deprecated `system` argument.
+      pkgs.glow
+      pkgs.mods
+      pkgs.skate
+      pkgs.crush
+      pkgs.pop
+      pkgs.gum
 
       # terminal utilities
       bat

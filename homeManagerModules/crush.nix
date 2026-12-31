@@ -54,7 +54,7 @@ let
 in
 {
   # Only write this config if crush is actually installed in the profile
-  config = lib.mkIf (builtins.elem pkgs.nur.repos.charmbracelet.crush config.home.packages) {
+  config = lib.mkIf (builtins.elem pkgs.crush config.home.packages) {
     # Write to both locations to be safe
     xdg.configFile."crush/crush.json".text = builtins.toJSON crushConfig;
     xdg.configFile."crush/config.yaml".text = lib.generators.toYAML { } crushConfig;
