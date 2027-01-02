@@ -49,6 +49,8 @@ in
   # auto upgrade
   system.autoUpgrade.enable = true;
   system.autoUpgrade.allowReboot = true;
+  # Without a flake it falls back to channels and fails on the missing <nixos-config>.
+  system.autoUpgrade.flake = "github:Sammyalhashe/nixosConfig/deployed#starship";
 
   # Bootloader.
   boot = {
